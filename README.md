@@ -1,36 +1,36 @@
 # DevDiary 📔
 
-**DevDiary** — учебное консольное приложение для заметок разработчика. Оно помогает хранить записи в Markdown, добавлять теги и искать заметки по тексту.
+**DevDiary** is a fictional console app for keeping a developer's notes. It stores entries in Markdown, supports tags, and can search note text.
 
-![Статус проекта](https://img.shields.io/badge/status-learning-blue)
-![Версия](https://img.shields.io/badge/version-1.0.0-green)
+![Status](https://img.shields.io/badge/status-learning-blue)
+![Version](https://img.shields.io/badge/version-1.0.0-green)
 
-## Оглавление
+## Table of Contents
 
-- [Возможности](#возможности)
-- [Установка](#установка)
-- [Использование](#использование)
-- [Пример заметки](#пример-заметки)
-- [Архитектура](#архитектура)
+- [Features](#features)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Example Note](#example-note)
+- [Architecture](#architecture)
 - [Roadmap](#roadmap)
-- [Лицензия](#лицензия)
+- [License](#license)
 
-## Возможности
+## Features
 
-- Создание заметок с заголовком и текстом.
-- Хранение заметок в формате Markdown.
-- Добавление тегов к записям.
-- Поиск заметок по словам.
-- Просмотр списка сохранённых заметок.
+- Create notes with a title and text.
+- Store notes in Markdown format.
+- Add tags to notes.
+- Search notes by words.
+- View the list of saved notes.
 
-![Иллюстрация DevDiary](https://placehold.co/800x240?text=DevDiary)
+![DevDiary illustration](https://placehold.co/800x240?text=DevDiary)
 
-## Установка
+## Installation
 
-1. Установите Python версии 3.10 или новее.
-2. Скачайте или клонируйте репозиторий.
-3. Перейдите в папку проекта.
-4. Запустите приложение командой Python.
+1. Install Python 3.10 or newer.
+2. Download or clone the project.
+3. Open the project folder.
+4. Start the fictional app from the command line.
 
 ```bash
 git clone https://github.com/USERNAME/devdiary.git
@@ -38,55 +38,53 @@ cd devdiary
 python devdiary.py
 ```
 
-## Использование
+## Usage
 
-Примеры команд, которые может поддерживать приложение:
+Example commands the fictional app could support:
 
 ```text
-devdiary add "Идея проекта" --tag python
+devdiary add "Project idea" --tag python
 devdiary list
 devdiary search "python"
 ```
 
-| Команда | Описание |
+| Command | Description |
 | --- | --- |
-| `add` | Создать заметку |
-| `list` | Показать заметки |
-| `search` | Найти заметки по тексту или тегу |
+| `add` | Create a note |
+| `list` | Show saved notes |
+| `search` | Search by text or tag |
 
-## Пример заметки
+## Example Note
 
 ```json
 {
-  "title": "Списки в Python",
-  "text": "Список хранит несколько значений в одном объекте.",
-  "tags": ["python", "основы"],
+  "title": "Python lists",
+  "text": "A list stores several values in one object.",
+  "tags": ["python", "basics"],
   "created_at": "2026-12-08"
 }
 ```
 
-## Архитектура
+## Architecture
 
-> Приложение получает команду пользователя, выполняет нужное действие и сохраняет заметку.
+> The app receives a command, processes it, and saves or finds a note.
 >
-> Например, команда `search` передаёт поисковый запрос модулю поиска.
+> For example, `search` sends a request to the search module.
 
 ```text
-+----------------------+     +--------------------+     +------------------+
-| Команда пользователя | --> | Обработка команды  | --> | Файл с заметками |
-+----------------------+     +--------------------+     +------------------+
+User command -> Command processing -> Notes file
 ```
 
 ## Roadmap
 
-- [x] Описать назначение проекта.
-- [x] Подготовить примеры команд и заметки.
-- [ ] Реализовать сохранение заметок в файлы.
-- [ ] Добавить редактирование и удаление заметок.
-- [ ] Добавить экспорт заметок.
+- [x] Describe the project.
+- [x] Add command and note examples.
+- [ ] Save notes to files.
+- [ ] Add editing and deleting.
+- [ ] Add note export.
 
-## Лицензия
+## License
 
-Учебный проект распространяется по лицензии [MIT](https://opensource.org/license/mit/).
+This educational project uses the [MIT License](https://opensource.org/license/mit/).
 
 ---
