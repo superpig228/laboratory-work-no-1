@@ -45,23 +45,6 @@ def analyze_activity(
     include_inactive: bool,
     platform_filter: Optional[str],
 ) -> Dict[str, Any]:
-    """Считает DAU/MAU, время сессий, распределения, retention и рейтинг активности.
-
-    Параметры:
-        events: события с полями user_id, timestamp, action, platform,
-            duration_sec, country, age и is_premium.
-        date_from: начало периода включительно (date, datetime или ISO-строка).
-        date_to: конец периода включительно (date, datetime или ISO-строка).
-        min_age: минимальный возраст; записи без возраста не проходят фильтр.
-        top_n: размер рейтинга активных пользователей.
-        include_inactive: включать в рейтинг пользователей без событий в периоде.
-        platform_filter: название платформы или None для всех платформ.
-
-    Возвращает словарь из 16 показателей. Для retention первый активный день
-    пользователя в периоде считается днём когорты. Day 1 и Day 7 — доля
-    пользователей, активных ровно через 1 и 7 дней после этого дня.
-    Некорректные события пропускаются, исходные данные не изменяются.
-    """
     empty_result: Dict[str, Any] = {
         "total_events": 0,
         "active_users": 0,
@@ -117,7 +100,7 @@ def analyze_activity(
 
     events_by_user: Counter = Counter()
     days_by_user: Dict[Any, set] = defaultdict(set)
-    dau: Counter = Counter()
+    dau_users: Dict[str, set] = defaultdict(set)
     actions: Counter = Counter()
     platforms: Counter = Counter()
     countries: Counter = Counter()
@@ -129,7 +112,7 @@ def analyze_activity(
         user_id = event["user_id"]
         events_by_user[user_id] += 1
         days_by_user[user_id].add(timestamp.date())
-        dau[timestamp.date().isoformat()] += 1
+        dau_users[timestamp.date().isoformat()].add(user_id)
 
         actions[str(event.get("action") or "не указано")] += 1
         platforms[str(event.get("platform") or "не указано")] += 1
@@ -143,7 +126,7 @@ def analyze_activity(
             premium_by_user.get(user_id, False) or event.get("is_premium") is True
         )
 
-    active_users = set(events_by_user)
+    dau = {day: len(users) for day, users in sorted(dau_users.items())}\n    active_users = set(events_by_user)
     ranked_users = user_ids if include_inactive else active_users
     sorted_users = sorted(
         ranked_users,
