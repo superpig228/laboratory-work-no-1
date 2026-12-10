@@ -126,7 +126,8 @@ def analyze_activity(
             premium_by_user.get(user_id, False) or event.get("is_premium") is True
         )
 
-    dau = {day: len(users) for day, users in sorted(dau_users.items())}\n    active_users = set(events_by_user)
+    dau = {day: len(users) for day, users in sorted(dau_users.items())}
+    active_users = set(events_by_user)
     ranked_users = user_ids if include_inactive else active_users
     sorted_users = sorted(
         ranked_users,
